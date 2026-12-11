@@ -52,7 +52,12 @@ function NewPoll({ dispatch }) {
             {error}
           </p>
         )}
-        <button type="submit" className="button" disabled={!canSubmit} data-testid="new-poll-submit">
+        <button
+          type="submit"
+          className="button"
+          disabled={!canSubmit}
+          data-testid="new-poll-submit"
+        >
           {saving ? 'Saving…' : 'Submit'}
         </button>
       </form>

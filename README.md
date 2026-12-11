@@ -1,10 +1,74 @@
-# Employee Polls Project
+# Employee Polls
 
-This is the starter code for the final assessment project for Udacity's React & Redux course.
+A "Would You Rather" polling app for employees, built with React and Redux for Udacity's React & Redux course. Employees log in, answer polls, create their own and compare themselves on a leaderboard.
 
-The `_DATA.js` file represents a fake database and methods that let you access the data. The only thing you need to edit in the ` _DATA.js` file is the value of `avatarURL`. Each user should have an avatar, so you’ll need to add the path to each user’s avatar.
+## Features
 
-Using the provided starter code, you'll build a React/Redux front end for the application. We recommend using the [Create React App](https://github.com/facebook/create-react-app) to bootstrap the project.
+- Username and password login; every page asks you to log in first, then takes you where you were going
+- Home page with **Unanswered** (default) and **Answered** polls, newest first
+- Poll page: vote on an unanswered poll, or see vote counts, percentages and which option you chose
+- Create a new poll at `/add`; it appears at the top of your Unanswered list
+- Leaderboard ranked by polls asked plus polls answered
+- 404 page for unknown routes and poll ids
+
+## Requirements
+
+- Node.js 20.19+ or 22.12+ (needed by Vite 8)
+- npm
+
+## Getting started
+
+```bash
+npm install
+npm start
+```
+
+Then open the address Vite prints (usually http://localhost:5173).
+
+## Tests
+
+```bash
+npm test          # or: npm start test
+```
+
+There are 25 tests across 11 files (Jest + React Testing Library), including the `_DATA.js` unit tests, a Leaderboard snapshot test, and DOM tests that use `fireEvent`.
+
+Other scripts: `npm run build`, `npm run preview`, `npm run lint` (oxlint) and `npm run format` (Prettier).
+
+## Demo accounts
+
+| Username        | Password      |
+| --------------- | ------------- |
+| `sarahedo`      | `password123` |
+| `tylermcginnis` | `abc321`      |
+| `mtsamis`       | `xyz123`      |
+| `zoshikanlu`    | `pass246`     |
+
+The login page has the same list under "Demo accounts".
+
+## Project structure
+
+```
+src/
+  actions/      action types, action creators and thunks (shared, authedUser, users, questions)
+  reducers/     authedUser, users, questions, loading
+  middleware/   logger (development only)
+  components/   pages (Login, Dashboard, PollPage, NewPoll, Leaderboard, NotFound) and smaller parts
+  utils/        _DATA.js (fake backend), api.js (wraps it), helpers.js
+  store.js      configureStore with the reducers above
+public/avatars/ one SVG avatar per user
+```
+
+Components never call the backend directly: they dispatch thunks, and the thunks call `utils/api.js`.
+
+## Notes
+
+- **Changes to `_DATA.js`:** each user has an `avatarURL` pointing at `public/avatars/<id>.svg`, and `_saveQuestion` / `_saveQuestionAnswer` now `return` after `reject(...)`. Without that `return`, invalid input still ran the save timer and threw an error half a second later.
+- **Which option a user picked** is read from each question's `votes` arrays, so the "Your vote" mark always agrees with the counts (the seed data has one question where `users[...].answers` and `votes` disagree).
+- **Data is in memory only.** Reloading the page resets everything to the seed data and logs you out, so new polls and votes don't survive a reload.
+- Files use `.js` rather than `.jsx`; `vite.config.js` contains a small plugin so Vite still parses JSX in them.
+
+---
 
 ## Data
 

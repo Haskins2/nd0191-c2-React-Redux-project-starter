@@ -7,6 +7,7 @@ import Loading from './components/Loading';
 import Login from './components/Login';
 import Nav from './components/Nav';
 import NotFound from './components/NotFound';
+import PollPage from './components/PollPage';
 import RequireAuth from './components/RequireAuth';
 
 function App({ dispatch, loading }) {
@@ -25,6 +26,7 @@ function App({ dispatch, loading }) {
             <Route path="/login" element={<Login />} />
             <Route element={<RequireAuth />}>
               <Route path="/" element={<Dashboard />} />
+              <Route path="/questions/:question_id" element={<PollPage />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>

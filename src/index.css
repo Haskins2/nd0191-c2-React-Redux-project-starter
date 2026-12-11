@@ -63,8 +63,9 @@ a {
 
 .nav nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.5rem 1.25rem;
 }
 
 .brand {
@@ -73,6 +74,7 @@ a {
 }
 
 .nav nav a {
+  white-space: nowrap;
   color: var(--muted);
   text-decoration: none;
   padding: 0.25rem 0;
@@ -306,6 +308,10 @@ a:focus-visible {
 }
 
 .result-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
   font-weight: 600;
   margin: 0 0 0.75rem;
 }
@@ -317,13 +323,11 @@ a:focus-visible {
 
 .badge {
   display: inline-block;
-  margin-left: 0.5rem;
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
   background: var(--accent);
   color: #fff;
   font-size: 0.75rem;
-  vertical-align: middle;
 }
 
 .bar {
@@ -400,5 +404,9 @@ a:focus-visible {
 
   .nav {
     padding: 0.75rem 1rem;
+  }
+
+  .brand {
+    width: 100%;
   }
 }

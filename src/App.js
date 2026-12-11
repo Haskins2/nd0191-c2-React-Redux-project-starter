@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import { Route, Routes } from 'react-router';
 import { handleInitialData } from './actions/shared';
 import Dashboard from './components/Dashboard';
+import Leaderboard from './components/Leaderboard';
 import Loading from './components/Loading';
 import Login from './components/Login';
 import Nav from './components/Nav';
@@ -29,6 +30,7 @@ function App({ dispatch, loading }) {
               <Route path="/" element={<Dashboard />} />
               <Route path="/questions/:question_id" element={<PollPage />} />
               <Route path="/add" element={<NewPoll />} />
+              <Route path="/leaderboard" element={<Leaderboard />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>

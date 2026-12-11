@@ -1,0 +1,130 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Leaderboard matches the snapshot 1`] = `
+<DocumentFragment>
+  <section
+    class="card"
+  >
+    <h1>
+      Leaderboard
+    </h1>
+    <table
+      class="leaderboard"
+    >
+      <thead>
+        <tr>
+          <th
+            scope="col"
+          >
+            Rank
+          </th>
+          <th
+            scope="col"
+          >
+            User
+          </th>
+          <th
+            scope="col"
+          >
+            Asked
+          </th>
+          <th
+            scope="col"
+          >
+            Answered
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          data-testid="leaderboard-row"
+        >
+          <td>
+            1
+          </td>
+          <td>
+            <div
+              class="leaderboard-user"
+            >
+              <img
+                alt="Sarah Edo"
+                class="avatar"
+                height="36"
+                src="/avatars/sarahedo.svg"
+                width="36"
+              />
+              <span>
+                Sarah Edo
+              </span>
+            </div>
+          </td>
+          <td>
+            1
+          </td>
+          <td>
+            2
+          </td>
+        </tr>
+        <tr
+          data-testid="leaderboard-row"
+        >
+          <td>
+            2
+          </td>
+          <td>
+            <div
+              class="leaderboard-user"
+            >
+              <img
+                alt="Tyler McGinnis"
+                class="avatar"
+                height="36"
+                src="/avatars/tylermcginnis.svg"
+                width="36"
+              />
+              <span>
+                Tyler McGinnis
+              </span>
+            </div>
+          </td>
+          <td>
+            2
+          </td>
+          <td>
+            1
+          </td>
+        </tr>
+        <tr
+          data-testid="leaderboard-row"
+        >
+          <td>
+            3
+          </td>
+          <td>
+            <div
+              class="leaderboard-user"
+            >
+              <img
+                alt="Zenobia Oshikanlu"
+                class="avatar"
+                height="36"
+                src="/avatars/zoshikanlu.svg"
+                width="36"
+              />
+              <span>
+                Zenobia Oshikanlu
+              </span>
+            </div>
+          </td>
+          <td>
+            0
+          </td>
+          <td>
+            0
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</DocumentFragment>
+`;

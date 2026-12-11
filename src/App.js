@@ -1,14 +1,36 @@
 import { useEffect } from 'react';
 import { connect } from 'react-redux';
+import { Route, Routes } from 'react-router';
 import { handleInitialData } from './actions/shared';
 import Loading from './components/Loading';
+import Login from './components/Login';
+import Nav from './components/Nav';
+import NotFound from './components/NotFound';
+import RequireAuth from './components/RequireAuth';
 
 function App({ dispatch, loading }) {
   useEffect(() => {
     dispatch(handleInitialData());
   }, [dispatch]);
 
-  return <main className="container">{loading ? <Loading /> : <h1>Employee Polls</h1>}</main>;
+  return (
+    <>
+      <Nav />
+      <main className="container">
+        {loading ? (
+          <Loading />
+        ) : (
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route element={<RequireAuth />}>
+              <Route path="/" element={<h1>Home</h1>} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        )}
+      </main>
+    </>
+  );
 }
 
 const mapStateToProps = ({ loading }) => ({ loading });

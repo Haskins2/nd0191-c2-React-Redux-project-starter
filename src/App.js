@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { connect } from 'react-redux';
 import { Route, Routes } from 'react-router';
 import { handleInitialData } from './actions/shared';
+import Dashboard from './components/Dashboard';
 import Loading from './components/Loading';
 import Login from './components/Login';
 import Nav from './components/Nav';
@@ -23,7 +24,7 @@ function App({ dispatch, loading }) {
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route element={<RequireAuth />}>
-              <Route path="/" element={<h1>Home</h1>} />
+              <Route path="/" element={<Dashboard />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>

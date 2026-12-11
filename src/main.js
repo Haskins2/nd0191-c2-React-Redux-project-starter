@@ -12,7 +12,10 @@ const store = setupStore(undefined, import.meta.env.DEV ? [logger] : []);
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
-      <BrowserRouter>
+      {/* Apply navigations straight away (not as transitions) so that on logout the
+          route change and the Redux update render together. Otherwise RequireAuth
+          sees the old page with no user and sends you back there after logging in. */}
+      <BrowserRouter useTransitions={false}>
         <App />
       </BrowserRouter>
     </Provider>
